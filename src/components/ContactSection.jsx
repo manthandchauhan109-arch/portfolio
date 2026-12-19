@@ -3,7 +3,8 @@ import { Check, Copy, ExternalLink, MapPin, Send } from 'lucide-react'
 import { GitHubIcon } from './GitHubIcon'
 import { PROFILE } from '../data/portfolioData'
 
-export function ContactSection() {
+export function ContactSection({ liveRepoCount }) {
+  const repoCount = liveRepoCount || PROFILE.publicReposCount
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [sent, setSent] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -68,7 +69,7 @@ export function ContactSection() {
                 rel="noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity"
               >
-                Explore All 32+ Repos <ExternalLink className="w-4 h-4" />
+                Explore All {repoCount}+ Repos <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </div>
