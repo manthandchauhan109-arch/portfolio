@@ -1,10 +1,11 @@
 # Manthan Chauhan — Developer Portfolio
 
-Personal portfolio website showcasing **32+ public GitHub repositories** across Python, Flask, MySQL, Streamlit, and modern React web development.
+Personal portfolio website showcasing **all 35 public GitHub repositories** across Python, Flask, MySQL, Streamlit, and modern React web development — with automatic live GitHub API sync for any newly uploaded repos.
 
 ## Live Demo
 - **Portfolio Website:** https://manthandchauhan109-arch.github.io/portfolio/
 - **Featured Project (VidyaSetu School ERP):** https://manthandchauhan109-arch.github.io/school-management-system/
+- **Featured Project (StreamFlix Netflix Clone):** https://manthandchauhan109-arch.github.io/netflix-clone/
 
 ## Highlights
 - Sleek **Dark / Light** theme switcher saved in `localStorage`

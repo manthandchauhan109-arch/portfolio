@@ -96,7 +96,7 @@ export function Hero({ liveRepoCount }) {
               className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 backdrop-blur-sm p-4 sm:p-5"
             >
               <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
-                {item.label === 'Public GitHub Repos' ? `${repoCount}+` : item.value}
+                {item.label === 'Public GitHub Repos' ? `${repoCount}` : item.value}
               </p>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                 {item.label}

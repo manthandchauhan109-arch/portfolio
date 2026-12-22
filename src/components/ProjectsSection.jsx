@@ -1,44 +1,65 @@
 import { useMemo, useState } from 'react'
 import { ExternalLink, FolderGit2, Search, X } from 'lucide-react'
 import { GitHubIcon } from './GitHubIcon'
-import { CATEGORIES, PROJECTS } from '../data/portfolioData'
+import { CATEGORIES } from '../data/portfolioData'
 
 const LANG_COLORS = {
   JavaScript: 'bg-amber-400',
   Python: 'bg-indigo-500',
   HTML: 'bg-rose-500',
+  CSS: 'bg-sky-500',
+  TypeScript: 'bg-blue-500',
 }
 
-export function ProjectsSection() {
+export function ProjectsSection({ projects }) {
   const [category, setCategory] = useState('All')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(null)
 
+  const categoryCounts = useMemo(() => {
+    const counts = { All: projects.length }
+    CATEGORIES.forEach((cat) => {
+      if (cat === 'All') return
+      if (cat === 'Live Demos') {
+        counts[cat] = projects.filter((p) => Boolean(p.liveUrl)).length
+      } else {
+        counts[cat] = projects.filter((p) => p.category === cat).length
+      }
+    })
+    return counts
+  }, [projects])
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
-    return PROJECTS.filter((p) => {
-      const matchCat = category === 'All' || p.category === category
+    return projects.filter((p) => {
+      const matchCat =
+        category === 'All'
+          ? true
+          : category === 'Live Demos'
+            ? Boolean(p.liveUrl)
+            : p.category === category
       const matchQuery =
         !q ||
         p.name.toLowerCase().includes(q) ||
+        p.repoName.toLowerCase().includes(q) ||
         p.summary.toLowerCase().includes(q) ||
         p.tech.some((t) => t.toLowerCase().includes(q))
       return matchCat && matchQuery
     })
-  }, [category, search])
+  }, [projects, category, search])
 
   return (
     <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <p className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
-            Selected Work
+            Complete GitHub Archive
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            GitHub Projects Library
+            All GitHub Projects ({projects.length})
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
-            {PROJECTS.length} curated repositories spanning web apps, Flask APIs, MySQL CRUD systems, utilities, and games.
+            Every public repository included — web apps, live deployments, Flask APIs, MySQL CRUD systems, utilities, and games.
           </p>
         </div>
 
@@ -48,13 +69,13 @@ export function ProjectsSection() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search projects or tech..."
+            placeholder="Search repos or tech..."
             className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
           />
         </div>
       </div>
 
-      {/* Category Filter Pills */}
+      {/* Category Filter Pills with Live Counts */}
       <div className="flex flex-wrap gap-2 mb-8">
         {CATEGORIES.map((cat) => {
           const active = category === cat
@@ -62,13 +83,22 @@ export function ProjectsSection() {
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                 active
                   ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20'
                   : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
               }`}
             >
-              {cat}
+              <span>{cat}</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                  active
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                {categoryCounts[cat] ?? 0}
+              </span>
             </button>
           )
         })}
@@ -102,7 +132,10 @@ export function ProjectsSection() {
             <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
               {project.name}
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 line-clamp-2 flex-1">
+            <p className="text-[11px] font-mono text-slate-400 dark:text-slate-500 mt-0.5 truncate">
+              {project.repoName}
+            </p>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 line-clamp-2 flex-1">
               {project.summary}
             </p>
 
@@ -146,7 +179,7 @@ export function ProjectsSection() {
 
       {!filtered.length && (
         <div className="text-center py-14 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 text-slate-500 text-sm">
-          No matching projects found. Try clearing your search filter.
+          No matching repositories found. Try clearing your search filter.
         </div>
       )}
 
@@ -157,6 +190,8 @@ export function ProjectsSection() {
           onClick={() => setSelected(null)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
             className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >

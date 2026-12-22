@@ -8,7 +8,21 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { SkillsSection } from './components/SkillsSection'
 import { JourneySection } from './components/JourneySection'
 import { ContactSection } from './components/ContactSection'
-import { FEATURED_PROJECT, PROFILE } from './data/portfolioData'
+import {
+  FEATURED_PROJECT,
+  FEATURED_SECONDARY,
+  PROFILE,
+  PROJECTS,
+} from './data/portfolioData'
+
+function inferCategory(repo) {
+  const text = `${repo.name} ${repo.description || ''}`.toLowerCase()
+  if (text.includes('flask') || text.includes('api')) return 'Flask & API'
+  if (text.includes('mysql') || text.includes('crud') || text.includes('invoice') || text.includes('ticket')) return 'MySQL & Data'
+  if (text.includes('game') || text.includes('dice') || text.includes('hangman') || text.includes('anagram') || text.includes('guess')) return 'Games'
+  if (text.includes('calculator') || text.includes('regex') || text.includes('receipt') || text.includes('detector') || text.includes('cli') || text.includes('oop')) return 'Tools & Calculators'
+  return 'Web Apps'
+}
 
 export default function App() {
   const [dark, setDark] = useState(() => {
@@ -19,7 +33,8 @@ export default function App() {
       return true
     }
   })
-  const [liveRepoCount, setLiveRepoCount] = useState(PROFILE.publicReposCount)
+  const [allProjects, setAllProjects] = useState(PROJECTS)
+  const [liveRepoCount, setLiveRepoCount] = useState(PROJECTS.length)
 
   useEffect(() => {
     const root = document.documentElement
@@ -35,11 +50,30 @@ export default function App() {
     }
   }, [dark])
 
+  // Auto-sync any newly added public GitHub repositories in real time
   useEffect(() => {
-    fetch(`https://api.github.com/users/${PROFILE.username}`)
+    fetch(`https://api.github.com/users/${PROFILE.username}/repos?per_page=100&sort=updated`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.public_repos) setLiveRepoCount(json.public_repos)
+      .then((repos) => {
+        if (!Array.isArray(repos)) return
+        const known = new Set(PROJECTS.map((p) => p.repoName.toLowerCase()))
+        const extras = repos
+          .filter((r) => !r.private && !known.has(r.name.toLowerCase()))
+          .map((r) => ({
+            id: r.name,
+            name: r.name.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+            repoName: r.name,
+            category: inferCategory(r),
+            language: r.language || 'Code',
+            summary: r.description || `Public GitHub repository: ${r.name}`,
+            details: r.description || `Explore the source code of ${r.name} directly on GitHub.`,
+            tech: [r.language || 'GitHub', 'Open Source'],
+            repoUrl: r.html_url,
+            liveUrl: r.has_pages ? `https://${PROFILE.username}.github.io/${r.name}/` : undefined,
+          }))
+        const merged = [...extras, ...PROJECTS]
+        setAllProjects(merged)
+        setLiveRepoCount(Math.max(merged.length, repos.length))
       })
       .catch(() => {})
   }, [])
@@ -50,7 +84,7 @@ export default function App() {
       <main>
         <Hero liveRepoCount={liveRepoCount} />
         <FeaturedProject />
-        <ProjectsSection />
+        <ProjectsSection projects={allProjects} />
         <SkillsSection />
         <JourneySection />
         <ContactSection liveRepoCount={liveRepoCount} />
@@ -58,7 +92,7 @@ export default function App() {
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090d16]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <p>© {new Date().getFullYear()} {PROFILE.name}. Built with React, Vite &amp; Tailwind CSS.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href={FEATURED_PROJECT.liveUrl}
               target="_blank"
@@ -66,6 +100,14 @@ export default function App() {
               className="hover:text-indigo-500 transition-colors"
             >
               VidyaSetu Live
+            </a>
+            <a
+              href={FEATURED_SECONDARY.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-indigo-500 transition-colors"
+            >
+              StreamFlix Live
             </a>
             <a
               href={PROFILE.githubUrl}
