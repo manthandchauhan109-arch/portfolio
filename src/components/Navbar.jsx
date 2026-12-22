@@ -17,21 +17,21 @@ export function Navbar({ dark, onToggleTheme }) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#090d16]/80 backdrop-blur-lg">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white font-extrabold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+        <a href="#top" className="flex items-center gap-2.5 group shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white font-extrabold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
             {PROFILE.initials}
           </div>
           <div className="leading-tight">
-            <span className="font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight block">
+            <span className="font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight block whitespace-nowrap">
               {PROFILE.name}
             </span>
-            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block">
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block whitespace-nowrap">
               @{PROFILE.username}
             </span>
           </div>
         </a>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -65,7 +65,7 @@ export function Navbar({ dark, onToggleTheme }) {
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            className="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer"
+            className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -73,7 +73,7 @@ export function Navbar({ dark, onToggleTheme }) {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090d16] px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090d16] px-4 py-3 space-y-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
