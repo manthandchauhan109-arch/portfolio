@@ -24,112 +24,115 @@ export function ContactSection({ liveRepoCount }) {
   }
 
   return (
-    <section id="contact" className="border-t border-slate-200/70 dark:border-slate-800/70 bg-slate-100/60 dark:bg-slate-900/30 py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 space-y-5">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
-                Get In Touch
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Let&apos;s Build Something Useful
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-                Looking for a developer to build a school/hospital ERP, Flask REST API, MySQL web app, or custom React dashboard? Reach out anytime.
-              </p>
+    <section
+      id="contact"
+      className="border-t border-zinc-200/80 dark:border-white/10 bg-zinc-100/60 dark:bg-white/[0.02] py-16"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-5 space-y-5">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+              Let&apos;s Connect
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Have a project in mind?
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
+              Available for school/hospital management systems, Flask APIs, MySQL dashboards, and modern React websites.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111318] p-5 space-y-4">
+            <div className="flex items-center gap-3 text-sm text-zinc-700 dark:text-zinc-300">
+              <MapPin className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>{PROFILE.location}</span>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-              <div className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
-                <MapPin className="w-4 h-4 text-indigo-500 shrink-0" />
-                <span>{PROFILE.location}</span>
-              </div>
-              <div className="flex items-center justify-between gap-2 text-sm">
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-indigo-600 dark:text-indigo-400 hover:underline truncate"
-                >
-                  <GitHubIcon className="w-4 h-4 shrink-0" />
-                  github.com/{PROFILE.username}
-                </a>
-                <button
-                  onClick={handleCopyGithub}
-                  className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 cursor-pointer shrink-0"
-                  title="Copy GitHub link"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                </button>
-              </div>
+            <div className="flex items-center justify-between gap-2 text-sm">
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 hover:underline truncate"
               >
-                Explore All {repoCount}+ Repos <ExternalLink className="w-4 h-4" />
+                <GitHubIcon className="w-4 h-4 shrink-0" />
+                github.com/{PROFILE.username}
               </a>
+              <button
+                onClick={handleCopyGithub}
+                aria-label="Copy GitHub URL"
+                className="p-2 rounded-lg border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-emerald-500/50 cursor-pointer shrink-0"
+              >
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+              </button>
             </div>
-          </div>
 
-          <div className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xs space-y-4"
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-950 dark:bg-emerald-500 text-white dark:text-zinc-950 text-sm font-bold hover:opacity-90 transition-opacity"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Your Name *</span>
-                  <input
-                    required
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Rahul Patel"
-                    className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
-                  />
-                </label>
-                <label className="block">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Email Address *</span>
-                  <input
-                    required
-                    type="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="you@example.com"
-                    className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
-                  />
-                </label>
-              </div>
+              Explore All {repoCount} Repos <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
 
+        <div className="lg:col-span-7">
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111318] p-6 sm:p-8 shadow-xs space-y-4"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="block">
-                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Message *</span>
-                <textarea
+                <span className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Your Name *</span>
+                <input
                   required
-                  rows={4}
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Tell me about your project or opportunity..."
-                  className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  placeholder="Rahul Patel"
+                  className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/40 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
                 />
               </label>
+              <label className="block">
+                <span className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Email Address *</span>
+                <input
+                  required
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="you@example.com"
+                  className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/40 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                />
+              </label>
+            </div>
 
-              {sent && (
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-4 py-3 text-sm font-medium flex items-center gap-2">
-                  <Check className="w-4 h-4 shrink-0" />
-                  Message noted locally! Connect directly via GitHub for fastest reply.
-                </div>
-              )}
+            <label className="block">
+              <span className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">Message *</span>
+              <textarea
+                required
+                rows={4}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                placeholder="Tell me about your project or role..."
+                className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/40 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+              />
+            </label>
 
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/20 transition-colors cursor-pointer"
-              >
-                <Send className="w-4 h-4" /> Send Message
-              </button>
-            </form>
-          </div>
+            {sent && (
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-4 py-3 text-sm font-medium flex items-center gap-2">
+                <Check className="w-4 h-4 shrink-0" />
+                Message noted locally! Connect on GitHub for the fastest reply.
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-zinc-950 text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              <Send className="w-4 h-4" /> Send Message
+            </button>
+          </form>
         </div>
       </div>
     </section>

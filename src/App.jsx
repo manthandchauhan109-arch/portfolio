@@ -8,19 +8,15 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { SkillsSection } from './components/SkillsSection'
 import { JourneySection } from './components/JourneySection'
 import { ContactSection } from './components/ContactSection'
-import {
-  FEATURED_PROJECT,
-  FEATURED_SECONDARY,
-  PROFILE,
-  PROJECTS,
-} from './data/portfolioData'
+import { FEATURED_WORKS, PROFILE, PROJECTS } from './data/portfolioData'
 
 function inferCategory(repo) {
   const text = `${repo.name} ${repo.description || ''}`.toLowerCase()
   if (text.includes('flask') || text.includes('api')) return 'Flask & API'
   if (text.includes('mysql') || text.includes('crud') || text.includes('invoice') || text.includes('ticket')) return 'MySQL & Data'
+  if (text.includes('cli') || text.includes('oop')) return 'Python CLI & OOP'
   if (text.includes('game') || text.includes('dice') || text.includes('hangman') || text.includes('anagram') || text.includes('guess')) return 'Games'
-  if (text.includes('calculator') || text.includes('regex') || text.includes('receipt') || text.includes('detector') || text.includes('cli') || text.includes('oop')) return 'Tools & Calculators'
+  if (text.includes('calculator') || text.includes('regex') || text.includes('receipt') || text.includes('detector') || text.includes('notifier') || text.includes('emoji')) return 'Tools & Utilities'
   return 'Web Apps'
 }
 
@@ -50,7 +46,7 @@ export default function App() {
     }
   }, [dark])
 
-  // Auto-sync any newly added public GitHub repositories in real time
+  // Real-time GitHub API sync for any newly added public repositories
   useEffect(() => {
     fetch(`https://api.github.com/users/${PROFILE.username}/repos?per_page=100&sort=updated`)
       .then((res) => (res.ok ? res.json() : null))
@@ -79,48 +75,49 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 transition-colors">
-      <Navbar dark={dark} onToggleTheme={() => setDark((d) => !d)} />
+    <div className="min-h-screen bg-[#f6f6f3] text-zinc-900 dark:bg-[#0a0b0e] dark:text-zinc-100 transition-colors">
+      <Navbar
+        dark={dark}
+        onToggleTheme={() => setDark((d) => !d)}
+        liveRepoCount={liveRepoCount}
+      />
       <main>
-        <Hero liveRepoCount={liveRepoCount} />
+        <Hero liveRepoCount={liveRepoCount} projects={allProjects} />
         <FeaturedProject />
         <ProjectsSection projects={allProjects} />
         <SkillsSection />
         <JourneySection />
         <ContactSection liveRepoCount={liveRepoCount} />
       </main>
-      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090d16]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} {PROFILE.name}. Built with React, Vite &amp; Tailwind CSS.</p>
+      <footer className="border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0a0b0e]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+          <p>
+            © {new Date().getFullYear()} {PROFILE.name} · v2 Bento Edition
+          </p>
           <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={FEATURED_PROJECT.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-indigo-500 transition-colors"
-            >
-              VidyaSetu Live
-            </a>
-            <a
-              href={FEATURED_SECONDARY.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-indigo-500 transition-colors"
-            >
-              StreamFlix Live
-            </a>
+            {FEATURED_WORKS.map((w) => (
+              <a
+                key={w.id}
+                href={w.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-emerald-500 transition-colors"
+              >
+                {w.id === 'school-management-system' ? 'VidyaSetu Live' : 'StreamFlix Live'}
+              </a>
+            ))}
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-indigo-500 transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-emerald-500 transition-colors"
             >
               <GitHubIcon className="w-4 h-4" /> GitHub
             </a>
             <a
               href="#top"
               aria-label="Back to top"
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors"
+              className="p-2 rounded-lg border border-zinc-200 dark:border-white/10 hover:border-emerald-500/50 transition-colors"
             >
               <ArrowUp className="w-3.5 h-3.5" />
             </a>
